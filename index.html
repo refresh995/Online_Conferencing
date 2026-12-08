@@ -1,25 +1,114 @@
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>Free Video Conferencing</title>
-<link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simple Screen Sharing</title>
+
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <h1>Free Video Conferencing</h1>
 
-  <p>Your Peer ID: <span id="my-id">Loading...</span></p>
+    <header>
+        <h1>Screen Sharing</h1>
+        <p>Simple and secure peer-to-peer screen sharing</p>
+    </header>
 
-  <div>
-    <video id="my-video" autoplay playsinline muted></video>
-    <video id="their-video" autoplay playsinline></video>
-  </div>
+    <main>
 
-  <div id="controls">
-    <input type="text" id="peer-id" placeholder="Enter Peer ID to call">
-    <button id="call-btn" disabled>Call</button>
-  </div>
+        <section class="connection-panel">
 
-  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
- <script src="script.js"></script>
- </body>
+            <h2>Your Connection ID</h2>
+
+            <div class="id-container">
+                <span id="my-id">Connecting...</span>
+
+                <button id="copy-id-btn" disabled>
+                    Copy ID
+                </button>
+            </div>
+
+            <p class="help-text">
+                Share this ID with the person who wants to view your screen.
+            </p>
+
+        </section>
+
+
+        <section class="connection-panel">
+
+            <h2>Connect to Another User</h2>
+
+            <input
+                type="text"
+                id="peer-id"
+                placeholder="Enter the viewer's Peer ID"
+                autocomplete="off"
+            >
+
+            <button id="call-btn" disabled>
+                Share Screen
+            </button>
+
+            <button id="stop-btn" disabled>
+                Stop Sharing
+            </button>
+
+        </section>
+
+
+        <section class="video-container">
+
+            <div class="video-box" id="local-box">
+
+                <h3>Your Screen</h3>
+
+                <video
+                    id="my-video"
+                    autoplay
+                    playsinline
+                    muted
+                ></video>
+
+            </div>
+
+
+            <div class="video-box remote-box">
+
+                <h3>Shared Screen</h3>
+
+                <video
+                    id="their-video"
+                    autoplay
+                    playsinline
+                    controls
+                ></video>
+
+            </div>
+
+        </section>
+
+
+        <div id="status">
+            Initializing connection...
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>Peer-to-Peer Screen Sharing</p>
+    </footer>
+
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
 </html>
